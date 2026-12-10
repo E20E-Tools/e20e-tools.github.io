@@ -1,7 +1,11 @@
 <!doctype html><meta charset="utf-8"><title>Moved</title>
 <script>
-// ea-hub-selfhost was renamed E20E-Hub: send old links to the new site, keeping the rest of the path.
+// Renamed repositories: send old links to the new site, keeping the rest of the path.
 var p = location.pathname;
-if (p.indexOf("/ea-hub-selfhost") === 0) location.replace("/E20E-Hub" + p.slice("/ea-hub-selfhost".length) + location.search + location.hash);
+var moves = [["/ea-hub-selfhost", "/E20E-Hub"], ["/tech-radar-selfhost", "/Radari"]];
+for (var i = 0; i < moves.length; i++) {
+  var from = moves[i][0], to = moves[i][1];
+  if (p === from || p.indexOf(from + "/") === 0) location.replace(to + p.slice(from.length) + location.search + location.hash);
+}
 </script>
-<p>This page moved to <a href="/E20E-Hub/">e20e-tools.github.io/E20E-Hub</a>.</p>
+<p>This page moved to <a href="/E20E-Hub/">e20e-tools.github.io/E20E-Hub</a> or <a href="/Radari/">e20e-tools.github.io/Radari</a>.</p>
