@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Moved</title>
+<script>
+// ea-hub-selfhost was renamed E20E-Hub: send old links to the new site, keeping the rest of the path.
+var p = location.pathname;
+if (p.indexOf("/ea-hub-selfhost") === 0) location.replace("/E20E-Hub" + p.slice("/ea-hub-selfhost".length) + location.search + location.hash);
+</script>
+<p>This page moved to <a href="/E20E-Hub/">e20e-tools.github.io/E20E-Hub</a>.</p>

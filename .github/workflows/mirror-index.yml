@@ -1,0 +1,27 @@
+name: Mirror the E20E-Hub Helm index
+# Servers installed before the rename use https://e20e-tools.github.io/ea-hub-selfhost as their Helm
+# repository. This keeps that path's index.yaml equal to the live one under /E20E-Hub.
+on:
+  schedule: [{ cron: "17 * * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: mirror-index, cancel-in-progress: false }
+jobs:
+  mirror:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the live index
+        run: |
+          curl -fsSL --retry 3 https://e20e-tools.github.io/E20E-Hub/index.yaml -o /tmp/index.yaml
+          grep -q '^apiVersion: v1' /tmp/index.yaml
+          cp /tmp/index.yaml ea-hub-selfhost/index.yaml
+      - name: Commit if it changed
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Mirror the E20E-Hub Helm index"
+          git push
